@@ -11,21 +11,21 @@ BASE_CMD="$DTF_CMD && $GT_CMD && $NV_CMD"
 CMD="$DCF_CMD && $BASE_CMD"
 
 echo "VMs:"
-echo ""
+echo
 
-for vm in thebel arqa yabbashah tziah; do
+for vm in thebel arqa yabbashah tziah harabah; do
     echo "${vm}:"
     ssh $vm $CMD || echo "SSH to $vm failed."
-    echo ""
+    echo
 done
 
 echo "Hosts:"
-echo ""
+echo
 
-for host in tartarus lunarflame.dev raspberrypi; do
+for host in tartarus lunarflame.dev; do
     echo "${host}:"
     ssh $host $BASE_CMD || echo "SSH to $host failed."
-    echo ""
+    echo
 done
 
 echo "Done."
